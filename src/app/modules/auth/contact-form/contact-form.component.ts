@@ -16,10 +16,10 @@ export class ContactFormComponent implements OnInit {
   isSubmitted: boolean = false;
   submittedSuccessfully: boolean = false;
 
-  constructor(private fb: UntypedFormBuilder, 
-              private commonLookUpService: CommonLookupService, 
-              private toastr: ToastrService, 
-              private router: Router) { 
+  constructor(private fb: UntypedFormBuilder,
+    private commonLookUpService: CommonLookupService,
+    private toastr: ToastrService,
+    private router: Router) {
     this.contactForm = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
@@ -45,39 +45,21 @@ export class ContactFormComponent implements OnInit {
     }
   }
 
-  private emailBuilder(
-    fName: string,
-    lName: string,
-    organisation: string,
-    email: string,
-    message: string
-  ): string {
-    return '<b>Requestor name: </b>' + fName + ' ' + lName + '<br />' +
-        '<b>Requestor organisation: </b>' + organisation + '<br />' +
-        '<b>Requestor Email: </b>' + email + '<br />' +
-        '<b>Requestor message:</b><br />' +
-        message;
-  }
-
   submitContact() {
-    this.contactForm.patchValue({"reason": (this.contactForm.value?.reason?.toLowerCase() === "upload" ? "crDSR Data Upload Request" : "crDSR Incoming Message")});
+    this.contactForm.patchValue({ "reason": (this.contactForm.value?.reason?.toLowerCase() === "upload" ? "crDSR Data Upload Request" : "crDSR Incoming Message") });
     this.isSubmitted = true;
     if (this.contactForm.valid) {
       if (this.contactForm.value.email === this.contactForm.value.confirmEmail) {
         const payload = {
           subject: this.contactForm.value.reason,
-          message: this.emailBuilder(
-              this.contactForm.value.firstName,
-              this.contactForm.value.lastName,
-              this.contactForm.value.organisation,
-              this.contactForm.value.email,
-              this.contactForm.value.message
-          ),
+          firstName: this.contactForm.value.firstName,
+          lastName: this.contactForm.value.lastName,
+          organisation: this.contactForm.value.organisation,
           sender: this.contactForm.value.email,
-          cc: this.contactForm.value.email
+          message: this.contactForm.value.message
         }
         this.commonLookUpService.emailAPI(payload).subscribe((res: any) => {
-          if (res.status === 'success') { // TODO: BE should be changed
+          if (res.status === 200) {
             this.toastr.success('Success! An email has been sent to your mail address.')
             this.submittedSuccessfully = true;
           }

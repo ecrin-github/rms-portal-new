@@ -10,7 +10,7 @@ const baseApi = environment.baseUrlApi;
 })
 export class CommonLookupService {
 
-  constructor( private http: HttpClient) { }
+  constructor(private http: HttpClient) { }
 
   getTopicTypes(pageSize) {
     return this.http.get(`${baseApi}/context/topic-types?page_size=${pageSize}`);
@@ -25,7 +25,7 @@ export class CommonLookupService {
     return this.http.get(`${baseApi}/general/organisations`);
   }
   deleteOrganisation(id) {
-    return this.http.delete(`${baseApi}/general/organisations/${id}`, {observe: "response", responseType: 'json'});
+    return this.http.delete(`${baseApi}/general/organisations/${id}`, { observe: "response", responseType: 'json' });
   }
   getOrganizationById(orgId) {
     return this.http.get(`${baseApi}/general/organisations/${orgId}`);
@@ -46,6 +46,6 @@ export class CommonLookupService {
     return this.http.get(`${baseApi}/mdm/dup/${dupId}/study-involvement?studyId=${sdSid}`);
   }
   emailAPI(payload) {
-    return this.http.post(`${baseUrl}/app/send-email`, payload);
+    return this.http.post(`${baseUrl}/app/send-email`, payload, { observe: "response", responseType: 'json' });
   }
 }
